@@ -88,6 +88,10 @@ echo ""
 separator
 echo -e "  ${BOLD}AutoDev Loop${RESET} — ${ITERATIONS} iterations"
 separator
+echo -e "  ${YELLOW}⚠  Running with --dangerously-skip-permissions${RESET}"
+echo -e "  Claude will execute Bash, edit files, and commit without asking."
+echo -e "  Review program.md carefully before starting."
+separator
 echo ""
 
 KEPT=0
@@ -109,8 +113,11 @@ for i in $(seq 1 "$ITERATIONS"); do
     fi
 
     # ── Run Claude ──────────────────────────────────────────────────────────
+    # --dangerously-skip-permissions is required for unattended operation;
+    # without it Claude pauses for approval on every tool call.
     CLAUDE_OUTPUT=$(claude \
         --print \
+        --dangerously-skip-permissions \
         --allowedTools "$ALLOWED_TOOLS" \
         --max-tokens "$MAX_TOKENS" \
         $MODEL_FLAG \
